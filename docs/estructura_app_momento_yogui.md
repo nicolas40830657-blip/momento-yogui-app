@@ -139,6 +139,26 @@ Se entra desde **Ver como → Administración**, y el botón fijo **"Ver app"** 
   - Comunicación: borradores que se aprueban antes de enviar.
   - Ajustes: planes, cuota y porcentaje de partners, límite de historias, textos.
 
+### Transmisiones en vivo (prototipo v7)
+- **Quien mira:**
+  - El vivo aparece para todos: un anillo "En vivo" en las historias, una tarjeta en Hoy y una notificación.
+  - Quien tiene suscripción entra y ve el video, el chat, el botón de "gracias" (corazones que flotan) y las herramientas que pone Pame.
+  - Quien no tiene suscripción ve una vista previa desenfocada, cuántas personas hay conectadas y el botón "Suscribite para entrar".
+- **Pame (Control del vivo):**
+  - Título y clave de transmisión para OBS o para una app de celular.
+  - Quién puede entrar: suscriptoras, todos o inscriptas al evento.
+  - Empezar y terminar, y una vista previa en vivo de lo que ven las personas.
+- **Herramientas:** postura en pantalla, guía de respiración, mantra, temporizador, encuesta "¿cómo te sentís?", promo con botón a la tienda, subtítulos, marcos (luna o sol) y stickers que flotan.
+- **Cómo funciona:**
+  - El video va por un servicio de vivo (Bunny si lo ofrece, o si no Mux o Cloudflare Stream) con acceso firmado.
+  - Las herramientas no van "pegadas" al video: Pame las controla y la app de cada persona las dibuja encima, sincronizadas con Supabase Realtime.
+  - Al terminar, la grabación se guarda en la biblioteca.
+- **Tablas nuevas:**
+  - `vivos`: título, estado, acceso, ID en el servicio de video, inicio, fin y grabación.
+  - `vivo_estado`: qué herramientas están en pantalla, en tiempo real.
+  - `vivo_chat`: los mensajes del chat.
+  - `vivo_votos`: las respuestas de la encuesta.
+
 ### Modelo de profes partners (a confirmar)
 - Cada profe paga una **cuota mensual** (ejemplo: $ 15.000) y se lleva un **porcentaje de lo que vende** (ejemplo: 70 %). Momento Yogui se queda con el resto a cambio de los alumnos, la app y los cobros.
 - **Permisos por profe:** subir su contenido, que siempre pasa por la revisión de Pame; crear sus eventos; ver sus ventas y alumnos; mensajes con sus alumnos.
